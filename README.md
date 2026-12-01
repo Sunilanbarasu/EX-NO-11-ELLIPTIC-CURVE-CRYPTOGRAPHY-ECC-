@@ -24,10 +24,60 @@ To Implement ELLIPTIC CURVE CRYPTOGRAPHY(ECC)
 
 ## Program:
 
+```
+#include <stdio.h>
 
+#define P 17
+
+struct Point
+{
+    int x, y;
+};
+
+int mod(int n)
+{
+    return (n % P + P) % P;
+}
+
+struct Point add(struct Point a, struct Point b)
+{
+    struct Point r;
+    int m;
+
+    if (a.x == b.x && a.y == b.y)
+        m = mod((3 * a.x * a.x + 2) * 3);
+    else
+        m = mod((b.y - a.y) * 1);
+
+    r.x = mod(m * m - a.x - b.x);
+    r.y = mod(m * (a.x - r.x) - a.y);
+
+    return r;
+}
+
+int main()
+{
+    int privateKey, i;
+    struct Point G = {5, 1};
+    struct Point Q = G;
+
+    printf("Enter Private Key: ");
+    scanf("%d", &privateKey);
+
+    for (i = 1; i < privateKey; i++)
+        Q = add(Q, G);
+
+    printf("Base Point G: (%d, %d)\n", G.x, G.y);
+    printf("Public Key Q: (%d, %d)\n", Q.x, Q.y);
+
+    return 0;
+}
+
+```
 
 ## Output:
 
+![Uploading image.png…]()
 
 ## Result:
 The program is executed successfully
